@@ -80,4 +80,359 @@
     }
 
     header h1 {
-      font-size: clamp
+      font-size: clamp(1.15rem, 4vw, 1.55rem);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 3px;
+    }
+
+    .form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .form label,
+    .form .date {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 700;
+      min-width: 0;
+    }
+
+    #fromBox,
+    #toBox {
+      width: 100%;
+      min-width: 0;
+      overflow: hidden;
+      border-radius: 11px;
+    }
+
+    select,
+    input[type="text"] {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      background: #061426;
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input#from,
+    input#to {
+      direction: ltr;
+      text-align: center;
+      unicode-bidi: isolate;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+
+    .date-hint {
+      font-size: 0.78rem;
+      color: var(--gold);
+      min-height: 18px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    select:focus,
+    input[type="text"]:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 183, 0, 0.16);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    button {
+      cursor: pointer;
+      min-height: 42px;
+      padding: 9px 16px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    #add {
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #051120;
+      border: none;
+      flex: 1 1 140px;
+    }
+
+    #cancel {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+
+    #wa {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      border-radius: 11px;
+      background: var(--wa);
+      color: #fff;
+      text-align: center;
+      font-weight: 800;
+      text-decoration: none;
+      margin-bottom: 12px;
+    }
+
+    #msg {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      color: #cffafe;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .bar button.on {
+      background: rgba(245, 183, 0, 0.2);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    #range {
+      margin-right: auto;
+      color: var(--gold);
+      font-size: 0.92rem;
+      direction: ltr;
+    }
+
+    .key span {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .key .v, td.v {
+      background: var(--v-bg);
+      color: var(--v-fg);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+
+    .key .c, td.c {
+      background: var(--c-bg);
+      color: var(--c-fg);
+      border: 1px solid rgba(245, 183, 0, 0.38);
+    }
+
+    .scroll {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #061426;
+      margin-bottom: 18px;
+    }
+
+    #grid {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    #grid th, #grid td {
+      padding: 10px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-left: 1px solid rgba(255, 255, 255, 0.06);
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    #grid th {
+      background: #102e54;
+      color: #fff;
+      font-weight: 800;
+    }
+
+    #grid th:first-child, #grid td:first-child {
+      text-align: right;
+      background: #0d2544;
+      font-weight: 700;
+      min-width: 145px;
+    }
+
+    #grid tfoot td {
+      background: #102e54;
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: 1rem;
+      color: var(--gold);
+      margin: 14px 0 8px;
+    }
+
+    ul { list-style: none; display: grid; gap: 8px; }
+
+    li {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+
+    .item-actions { display: flex; gap: 6px; }
+    .btn-sm { min-height: 34px; padding: 5px 10px; font-size: 0.8rem; }
+    .btn-del { background: rgba(239, 68, 68, 0.2); color: #fecaca; border-color: rgba(239, 68, 68, 0.45); }
+    #log { max-height: 280px; overflow: auto; }
+    #log li { color: var(--muted); font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img alt="شعار السعودية للطاقة" src="logo.png" onerror="this.style.display='none';document.getElementById('mark').style.display='grid'">
+      <div id="mark" class="brand-mark" style="display:none">⚡</div>
+      <div>
+        <h1>جدول الإجازات والدورات</h1>
+        <p class="subtitle">السعودية للطاقة — بوابة المتابعة الفورية للموظفين</p>
+      </div>
+    </header>
+
+    <section class="form">
+      <label>
+        اسم الموظف
+        <select id="name"><option value="">اختر الموظف</option></select>
+      </label>
+
+      <label>
+        النوع
+        <select id="type">
+          <option value="v">إجازة</option>
+          <option value="c">دورة</option>
+        </select>
+      </label>
+
+      <div class="date">
+        <span>من</span>
+        <div id="fromBox">
+          <input id="from" type="text" inputmode="numeric" placeholder="2026-12-28" pattern="\d{4}-\d{2}-\d{2}" autocomplete="off">
+        </div>
+        <small id="fromHint" class="date-hint"></small>
+      </div>
+
+      <div class="date">
+        <span>إلى</span>
+        <div id="toBox">
+          <input id="to" type="text" inputmode="numeric" placeholder="2026-12-30" pattern="\d{4}-\d{2}-\d{2}" autocomplete="off">
+        </div>
+        <small id="toHint" class="date-hint"></small>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button id="add" type="button" disabled>تسجيل</button>
+      <button id="cancel" type="button" hidden>إلغاء التعديل</button>
+      <button id="exportCsv" type="button">تصدير CSV</button>
+    </section>
+
+    <a id="wa" target="_blank" rel="noopener" hidden>
+      اضغط هنا لإرسال الإشعار إلى ماجد بالواتساب، ثم اضغط إرسال
+    </a>
+
+    <div id="msg" role="status">جارٍ تحميل الجدول…</div>
+
+    <div class="bar">
+      <button id="wk" type="button" class="on">أسبوعي</button>
+      <button id="mo" type="button">شهري</button>
+      <button id="prev" type="button">السابق</button>
+      <button id="next" type="button">التالي</button>
+      <b id="range"></b>
+    </div>
+
+    <div class="bar key">
+      <span class="v">إ: إجازة</span>
+      <span class="c">د: دورة</span>
+    </div>
+
+    <div class="scroll"><table id="grid"></table></div>
+
+    <h2>السجلات في هذه الفترة</h2>
+    <ul id="list"></ul>
+
+    <h2>سجل التعديلات والحذف</h2>
+    <ul id="log"></ul>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    const fromEl = document.getElementById("from");
+    const toEl = document.getElementById("to");
+    const fromHint = document.getElementById("fromHint");
+    const toHint = document.getElementById("toHint");
+    const addBtn = document.getElementById("add");
+    const cancelBtn = document.getElementById("cancel");
+
+    function fmtDMY(val) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec((val || "").trim());
+      if (!m) return "";
+      return `${m[3]}/${m[2]}/${m[1]}`;
+    }
+
+    function syncHints() {
+      fromHint.textContent = fmtDMY(fromEl.value)
+        ? `المحدد: ${fmtDMY(fromEl.value)}`
+        : "اكتب بصيغة YYYY-MM-DD (مثال: 2026-12-28)";
+      toHint.textContent = fmtDMY(toEl.value)
+        ? `المحدد: ${fmtDMY(toEl.value)}`
+        : "اكتب بصيغة YYYY-MM-DD (مثال: 2026-12-30)";
+    }
+
+    fromEl.addEventListener("input", syncHints);
+    fromEl.addEventListener("change", syncHints);
+    toEl.addEventListener("input", syncHints);
+    toEl.addEventListener("change", syncHints);
+    addBtn?.addEventListener("click", () => setTimeout(syncHints, 0));
+    cancelBtn?.addEventListener("click", () => setTimeout(syncHints, 0));
+    document.getElementById("list")?.addEventListener("click", () => setTimeout(syncHints, 0));
+    syncHints();
+  </script>
+</body>
+</html>
