@@ -6,9 +6,9 @@ const EMPLOYEES = [
   { id: "110332", name: "عبدالمحسن شافعي" }
 ];
 
-const STORAGE_RECORDS_KEY = "se_staff_schedule_records_v1";
-const STORAGE_LOG_KEY = "se_staff_schedule_log_v1";
-const MAJID_WA_PHONE = ""; // مثال: 9665XXXXXXXX لتفعيل رابط واتساب المباشر
+const SUPABASE_URL = "https://zrukjsnvkwedxiatzucs.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_9unUV-mSCnA6Iigi404c0Q_AJCB658m";
+const MAJID_WA_PHONE = ""; // مثال: 9665XXXXXXXX
 
 const els = {
   name: document.getElementById("name"),
@@ -33,6 +33,29 @@ const els = {
 let mode = "wk";
 let anchorDate = new Date("2026-12-27T00:00:00");
 let editingId = null;
+let records = [];
+let logs = [];
+
+function headers() {
+  return {
+    apikey: SUPABASE_ANON_KEY,
+    "Content-Type": "application/json",
+    Prefer: "return=representation"
+  };
+}
+
+async function sbFetch(path, options = {}) {
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+    ...options,
+    headers: { ...headers(), ...(options.headers || {}) }
+  });
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(errText || `HTTP ${res.status}`);
+  }
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
+}
 
 function toIsoDate(d) {
   const y = d.getFullYear();
@@ -40,22 +63,6 @@ function toIsoDate(d) {
   const day = String(d.getDate()).padStart(2, "0");
   return `${y}-${m}-${day}`;
 }
-
-function loadJson(key, fallback) {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-function saveJson(key, val) {
-  localStorage.setItem(key, JSON.stringify(val));
-}
-
-let records = loadJson(STORAGE_RECORDS_KEY, []);
-let logs = loadJson(STORAGE_LOG_KEY, []);
 
 function populateEmployees() {
   for (const emp of EMPLOYEES) {
@@ -66,7 +73,31 @@ function populateEmployees() {
   }
 }
 
-function addLog(text) {
+async function loadCloudData() {
+  els.msg.textContent = "جارٍ مزامنة الجدول من السحابة…";
+  const [recs, logRows] = await Promise.all([
+    sbFetch("schedule_records?select=*&order=created_at.desc"),
+    sbFetch("schedule_logs?select=*&order=created_at.desc&limit=100")
+  ]);
+
+  records = (recs || []).map((r) => ({
+    id: r.id,
+    empId: r.emp_id,
+    type: r.type,
+    from: r.from_date,
+    to: r.to_date
+  }));
+
+  logs = (logRows || []).map((l) => ({
+    id: l.id,
+    text: l.message
+  }));
+
+  els.msg.textContent = "تم تحديث الجدول بنجاح (مرتبط بقاعدة البيانات المشتركة).";
+  render();
+}
+
+async function writeLog(text) {
   const stamp = new Date().toLocaleString("ar-SA", {
     year: "numeric",
     month: "2-digit",
@@ -74,9 +105,11 @@ function addLog(text) {
     hour: "2-digit",
     minute: "2-digit"
   });
-  logs.unshift({ id: crypto.randomUUID(), text: `${stamp} — ${text}` });
-  logs = logs.slice(0, 200);
-  saveJson(STORAGE_LOG_KEY, logs);
+  const entry = { id: crypto.randomUUID(), message: `${stamp} — ${text}` };
+  await sbFetch("schedule_logs", {
+    method: "POST",
+    body: JSON.stringify(entry)
+  });
 }
 
 function getPeriodDays() {
@@ -128,7 +161,7 @@ function render() {
   const days = getPeriodDays();
   const firstIso = toIsoDate(days[0]);
   const lastIso = toIsoDate(days[days.length - 1]);
-  els.range.textContent = `من ${firstIso} إلى ${lastIso}`;
+  els.range.textContent = `${firstIso}  →  ${lastIso}`;
 
   const dayNames = ["أحد", "إثنين", "ثلاثاء", "أربعاء", "خميس", "جمعة", "سبت"];
   let thead = `<tr><th>الموظف</th><th>الرقم الوظيفي</th>`;
@@ -190,7 +223,7 @@ function render() {
   }
 }
 
-window.startEdit = function(id) {
+window.startEdit = function (id) {
   const rec = records.find((r) => r.id === id);
   if (!rec) return;
   editingId = id;
@@ -203,42 +236,61 @@ window.startEdit = function(id) {
   validateForm();
 };
 
-window.removeRecord = function(id) {
+window.removeRecord = async function (id) {
   const rec = records.find((r) => r.id === id);
   if (!rec) return;
-  records = records.filter((r) => r.id !== id);
-  saveJson(STORAGE_RECORDS_KEY, records);
-  const emp = EMPLOYEES.find((e) => e.id === rec.empId);
-  addLog(`حذف سجل ${emp ? emp.name : rec.empId} (${rec.from} → ${rec.to})`);
-  updateWaLink(rec, "حذف سجل");
-  els.msg.textContent = "تم حذف السجل وتحديث الجدول.";
-  render();
+  try {
+    els.add.disabled = true;
+    await sbFetch(`schedule_records?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
+    const emp = EMPLOYEES.find((e) => e.id === rec.empId);
+    await writeLog(`حذف سجل ${emp ? emp.name : rec.empId} (${rec.from} → ${rec.to})`);
+    updateWaLink(rec, "حذف سجل");
+    await loadCloudData();
+  } catch (e) {
+    els.msg.textContent = `تعذر حذف السجل: ${e.message}`;
+  } finally {
+    validateForm();
+  }
 };
 
-els.add.addEventListener("click", () => {
+els.add.addEventListener("click", async () => {
   const rec = {
     id: editingId || crypto.randomUUID(),
-    empId: els.name.value,
+    emp_id: els.name.value,
     type: els.type.value,
-    from: els.from.value,
-    to: els.to.value
+    from_date: els.from.value,
+    to_date: els.to.value
   };
 
-  if (editingId) {
-    records = records.map((r) => (r.id === editingId ? rec : r));
-    addLog(`تعديل سجل ${rec.empId} (${rec.from} → ${rec.to})`);
-    updateWaLink(rec, "تعديل سجل");
-    els.msg.textContent = "تم تحديث السجل بنجاح.";
-  } else {
-    records.unshift(rec);
-    addLog(`إضافة سجل ${rec.empId} (${rec.from} → ${rec.to})`);
-    updateWaLink(rec, "إضافة سجل");
-    els.msg.textContent = "تم تسجيل البيانات بنجاح.";
-  }
+  try {
+    els.add.disabled = true;
+    if (editingId) {
+      await sbFetch(`schedule_records?id=eq.${encodeURIComponent(editingId)}`, {
+        method: "PATCH",
+        body: JSON.stringify({
+          emp_id: rec.emp_id,
+          type: rec.type,
+          from_date: rec.from_date,
+          to_date: rec.to_date
+        })
+      });
+      await writeLog(`تعديل سجل ${rec.emp_id} (${rec.from_date} → ${rec.to_date})`);
+      updateWaLink({ empId: rec.emp_id, type: rec.type, from: rec.from_date, to: rec.to_date }, "تعديل سجل");
+    } else {
+      await sbFetch("schedule_records", {
+        method: "POST",
+        body: JSON.stringify(rec)
+      });
+      await writeLog(`إضافة سجل ${rec.emp_id} (${rec.from_date} → ${rec.to_date})`);
+      updateWaLink({ empId: rec.emp_id, type: rec.type, from: rec.from_date, to: rec.to_date }, "إضافة سجل");
+    }
 
-  saveJson(STORAGE_RECORDS_KEY, records);
-  resetForm();
-  render();
+    resetForm();
+    await loadCloudData();
+  } catch (e) {
+    els.msg.textContent = `تعذر حفظ السجل: ${e.message}`;
+    validateForm();
+  }
 });
 
 els.cancel.addEventListener("click", resetForm);
@@ -273,12 +325,12 @@ els.next.addEventListener("click", () => {
 });
 
 els.exportCsv.addEventListener("click", () => {
-  const headers = ["الاسم", "الرقم الوظيفي", "النوع", "من", "إلى"];
+  const headersCsv = ["الاسم", "الرقم الوظيفي", "النوع", "من", "إلى"];
   const rows = records.map((r) => {
     const emp = EMPLOYEES.find((e) => e.id === r.empId);
     return [emp ? emp.name : r.empId, r.empId, r.type === "v" ? "إجازة" : "دورة", r.from, r.to];
   });
-  const csv = "\uFEFF" + [headers, ...rows].map((row) => row.map((v) => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\n");
+  const csv = "\uFEFF" + [headersCsv, ...rows].map((row) => row.map((v) => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\n");
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -290,5 +342,7 @@ els.exportCsv.addEventListener("click", () => {
 
 populateEmployees();
 validateForm();
-els.msg.textContent = "تم تحميل الجدول بنجاح.";
-render();
+loadCloudData().catch((e) => {
+  els.msg.textContent = `تحقق من المفتاح العام أو الجداول: ${e.message}`;
+  render();
+});
