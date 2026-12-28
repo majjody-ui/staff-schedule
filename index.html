@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>جدول الإجازات والدورات — السعودية للطاقة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <img alt="شعار السعودية للطاقة" src="logo.png" onerror="this.style.display='none'">
+      <div>
+        <h1>جدول الإجازات والدورات</h1>
+        <p class="subtitle">بوابة تسجيل واستعراض الإجازات والدورات التدريبية للموظفين</p>
+      </div>
+    </header>
+
+    <section class="form" aria-label="نموذج تسجيل إجازة أو دورة">
+      <label>
+        اسم الموظف
+        <select id="name">
+          <option value="">اختر الموظف</option>
+        </select>
+      </label>
+
+      <label>
+        النوع
+        <select id="type">
+          <option value="v">إجازة</option>
+          <option value="c">دورة</option>
+        </select>
+      </label>
+
+      <div class="date">
+        <span>من</span>
+        <div id="fromBox">
+          <input id="from" type="date">
+        </div>
+      </div>
+
+      <div class="date">
+        <span>إلى</span>
+        <div id="toBox">
+          <input id="to" type="date">
+        </div>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button id="add" type="button" disabled>تسجيل</button>
+      <button id="cancel" type="button" hidden>إلغاء التعديل</button>
+      <button id="exportCsv" type="button" class="ghost">تصدير CSV</button>
+      <a id="wa" target="_blank" rel="noopener" hidden>
+        اضغط هنا لإرسال الإشعار إلى ماجد بالواتساب، ثم اضغط إرسال
+      </a>
+    </section>
+
+    <div id="msg" role="status">جارٍ تحميل الجدول…</div>
+
+    <div class="bar">
+      <button id="wk" type="button" class="on">أسبوعي</button>
+      <button id="mo" type="button">شهري</button>
+      <button id="prev" type="button">السابق</button>
+      <button id="next" type="button">التالي</button>
+      <b id="range"></b>
+    </div>
+
+    <div class="bar key">
+      <span class="v">إ: إجازة</span>
+      <span class="c">د: دورة</span>
+    </div>
+
+    <div class="scroll">
+      <table id="grid"></table>
+    </div>
+
+    <h2>السجلات في هذه الفترة</h2>
+    <ul id="list"></ul>
+
+    <h2>سجل التعديلات والحذف</h2>
+    <ul id="log"></ul>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
