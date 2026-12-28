@@ -117,12 +117,11 @@
     #toBox {
       width: 100%;
       min-width: 0;
-      overflow: hidden;
       border-radius: 11px;
     }
 
     select,
-    input[type="text"] {
+    input[type="date"] {
       width: 100%;
       max-width: 100%;
       min-width: 0;
@@ -136,13 +135,11 @@
       outline: none;
     }
 
-    input#from,
-    input#to {
+    input[type="date"] {
       direction: ltr;
-      text-align: center;
-      unicode-bidi: isolate;
+      text-align: left;
+      color-scheme: dark;
       font-variant-numeric: tabular-nums;
-      letter-spacing: 0.04em;
     }
 
     .date-hint {
@@ -154,7 +151,7 @@
     }
 
     select:focus,
-    input[type="text"]:focus {
+    input[type="date"]:focus {
       border-color: var(--gold);
       box-shadow: 0 0 0 3px rgba(245, 183, 0, 0.16);
     }
@@ -352,17 +349,13 @@
 
       <div class="date">
         <span>من</span>
-        <div id="fromBox">
-          <input id="from" type="text" inputmode="numeric" placeholder="2026-12-28" pattern="\d{4}-\d{2}-\d{2}" autocomplete="off">
-        </div>
+        <div id="fromBox"><input id="from" type="date"></div>
         <small id="fromHint" class="date-hint"></small>
       </div>
 
       <div class="date">
         <span>إلى</span>
-        <div id="toBox">
-          <input id="to" type="text" inputmode="numeric" placeholder="2026-12-30" pattern="\d{4}-\d{2}-\d{2}" autocomplete="off">
-        </div>
+        <div id="toBox"><input id="to" type="date"></div>
         <small id="toHint" class="date-hint"></small>
       </div>
     </section>
@@ -411,18 +404,14 @@
     const cancelBtn = document.getElementById("cancel");
 
     function fmtDMY(val) {
-      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec((val || "").trim());
-      if (!m) return "";
-      return `${m[3]}/${m[2]}/${m[1]}`;
+      if (!val) return "";
+      const [y, m, d] = val.split("-");
+      return `${d}/${m}/${y}`;
     }
 
     function syncHints() {
-      fromHint.textContent = fmtDMY(fromEl.value)
-        ? `المحدد: ${fmtDMY(fromEl.value)}`
-        : "اكتب بصيغة YYYY-MM-DD (مثال: 2026-12-28)";
-      toHint.textContent = fmtDMY(toEl.value)
-        ? `المحدد: ${fmtDMY(toEl.value)}`
-        : "اكتب بصيغة YYYY-MM-DD (مثال: 2026-12-30)";
+      fromHint.textContent = fromEl.value ? `المحدد: ${fmtDMY(fromEl.value)}` : "الصيغة: يوم/شهر/سنة";
+      toHint.textContent = toEl.value ? `المحدد: ${fmtDMY(toEl.value)}` : "الصيغة: يوم/شهر/سنة";
     }
 
     fromEl.addEventListener("input", syncHints);
