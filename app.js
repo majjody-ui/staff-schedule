@@ -4,8 +4,11 @@ const EMPLOYEES = [
   { id: "87162", name: "وليد المحمادي" },
   { id: "100293", name: "مهنا السرواني" },
   { id: "110332", name: "عبدالمحسن شافعي" }
+];
+
 const SUPABASE_URL = "https://zrukjsnvkwedxiatzucs.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpydWtqc252a3dlZHhpYXR6dWNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0Nzk5MzgsImV4cCI6MjExNDA1NTkzOH0.ci1qr0C7m2h95e9cSAlTnv4X1cSOOORmnuVssK0frzY";
+const SUPABASE_ANON_KEY =
+  "EyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpydWtqc252a3dlZHhpYXR6dWNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0Nzk5MzgsImV4cCI6MjExNDA1NTkzOH0.ci1qr0C7m2h95e9cSAlTnv4X1cSOOORmnuVssK0frzY";
 const MAJID_WA_PHONE = ""; // مثال: 9665XXXXXXXX
 
 const els = {
@@ -33,7 +36,7 @@ let anchorDate = new Date("2026-12-27T00:00:00");
 let editingId = null;
 let records = [];
 let logs = [];
-let authStyle = null; // "jwt" | "apikey_only"
+let authStyle = null;
 
 function buildHeaders(style) {
   const key = SUPABASE_ANON_KEY.trim();
@@ -55,8 +58,8 @@ function detectAuthStyle() {
 
 async function sbFetch(path, options = {}) {
   const key = SUPABASE_ANON_KEY.trim();
-  if (!key || key.includes("الصق_المفتاح_هنا")) {
-    throw new Error("لم يتم وضع مفتاح Supabase داخل SUPABASE_ANON_KEY في app.js.");
+  if (!key) {
+    throw new Error("مفتاح Supabase غير موجود في app.js.");
   }
 
   const primaryStyle = detectAuthStyle();
@@ -100,27 +103,3 @@ function toIsoDate(d) {
 
 function populateEmployees() {
   for (const emp of EMPLOYEES) {
-    const opt = document.createElement("option");
-    opt.value = emp.id;
-    opt.textContent = `${emp.name} (${emp.id})`;
-    els.name.appendChild(opt);
-  }
-}
-
-async function loadCloudData() {
-  els.msg.textContent = "جارٍ مزامنة الجدول من السحابة…";
-  const [recs, logRows] = await Promise.all([
-    sbFetch("schedule_records?select=*&order=created_at.desc"),
-    sbFetch("schedule_logs?select=*&order=created_at.desc&limit=100")
-  ]);
-
-  records = (recs || []).map((r) => ({
-    id: r.id,
-    empId: r.emp_id,
-    type: r.type,
-    from: r.from_date,
-    to: r.to_date
-  }));
-
-  logs = (logRows || []).map((l) => ({
-    id: l.id,
