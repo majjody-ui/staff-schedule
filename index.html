@@ -4,24 +4,329 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>جدول الإجازات والدورات — السعودية للطاقة</title>
-  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --bg-dark: #051120;
+      --bg-mid: #0a223f;
+      --card: #0f294a;
+      --card-2: #14355e;
+      --border: rgba(255, 255, 255, 0.14);
+      --gold: #f5b700;
+      --gold-2: #ff9f1c;
+      --cyan: #22d3ee;
+      --text: #f8fafc;
+      --muted: #b3c6dc;
+      --v-bg: rgba(34, 211, 238, 0.18);
+      --v-fg: #67e8f9;
+      --c-bg: rgba(245, 183, 0, 0.22);
+      --c-fg: #fde047;
+      --wa: #137a4b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Tajawal", "Segoe UI", Tahoma, Arial, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px 12px 44px;
+      background:
+        radial-gradient(circle at 85% 6%, rgba(245, 183, 0, 0.18), transparent 36%),
+        radial-gradient(circle at 12% 92%, rgba(34, 211, 238, 0.16), transparent 40%),
+        linear-gradient(160deg, var(--bg-dark) 0%, var(--bg-mid) 55%, #06172b 100%);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: rgba(9, 25, 47, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0d2b52, #123866);
+      border: 1px solid rgba(245, 183, 0, 0.35);
+      margin-bottom: 16px;
+    }
+
+    .brand-mark {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #051120;
+      font-size: 26px;
+      font-weight: 900;
+      flex: 0 0 auto;
+    }
+
+    header img {
+      height: 46px;
+      width: auto;
+      background: #fff;
+      padding: 5px 9px;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+
+    header h1 {
+      font-size: clamp(1.15rem, 4vw, 1.55rem);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 3px;
+    }
+
+    .form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .form label,
+    .form .date {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    select,
+    input[type="date"] {
+      width: 100%;
+      min-height: 44px;
+      background: #061426;
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    /* حل انعكاس يوم/شهر/سنة في متصفحات الجوال العربية */
+    input[type="date"] {
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: isolate;
+    }
+
+    .date-hint {
+      font-size: 0.78rem;
+      color: var(--gold);
+      min-height: 18px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    select:focus,
+    input[type="date"]:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 183, 0, 0.16);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    button {
+      cursor: pointer;
+      min-height: 42px;
+      padding: 9px 16px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    #add {
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #051120;
+      border: none;
+      flex: 1 1 140px;
+    }
+
+    #cancel {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+
+    #wa {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      border-radius: 11px;
+      background: var(--wa);
+      color: #fff;
+      text-align: center;
+      font-weight: 800;
+      text-decoration: none;
+      margin-bottom: 12px;
+    }
+
+    #msg {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      color: #cffafe;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .bar button.on {
+      background: rgba(245, 183, 0, 0.2);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    #range {
+      margin-right: auto;
+      color: var(--gold);
+      font-size: 0.92rem;
+      direction: ltr;
+    }
+
+    .key span {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .key .v, td.v {
+      background: var(--v-bg);
+      color: var(--v-fg);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+
+    .key .c, td.c {
+      background: var(--c-bg);
+      color: var(--c-fg);
+      border: 1px solid rgba(245, 183, 0, 0.38);
+    }
+
+    .scroll {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #061426;
+      margin-bottom: 18px;
+    }
+
+    #grid {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    #grid th, #grid td {
+      padding: 10px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-left: 1px solid rgba(255, 255, 255, 0.06);
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    #grid th {
+      background: #102e54;
+      color: #fff;
+      font-weight: 800;
+    }
+
+    #grid th:first-child, #grid td:first-child {
+      text-align: right;
+      background: #0d2544;
+      font-weight: 700;
+      min-width: 145px;
+    }
+
+    #grid tfoot td {
+      background: #102e54;
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    h2 {
+      font-size: 1rem;
+      color: var(--gold);
+      margin: 14px 0 8px;
+    }
+
+    ul { list-style: none; display: grid; gap: 8px; }
+
+    li {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+
+    .item-actions { display: flex; gap: 6px; }
+    .btn-sm { min-height: 34px; padding: 5px 10px; font-size: 0.8rem; }
+    .btn-del { background: rgba(239, 68, 68, 0.2); color: #fecaca; border-color: rgba(239, 68, 68, 0.45); }
+    #log { max-height: 280px; overflow: auto; }
+    #log li { color: var(--muted); font-size: 0.82rem; }
+  </style>
 </head>
 <body>
   <main>
     <header>
-      <img alt="شعار السعودية للطاقة" src="logo.png" onerror="this.style.display='none'">
+      <img alt="شعار السعودية للطاقة" src="logo.png" onerror="this.style.display='none';document.getElementById('mark').style.display='grid'">
+      <div id="mark" class="brand-mark" style="display:none">⚡</div>
       <div>
         <h1>جدول الإجازات والدورات</h1>
-        <p class="subtitle">بوابة تسجيل واستعراض الإجازات والدورات التدريبية للموظفين</p>
+        <p class="subtitle">السعودية للطاقة — بوابة المتابعة الفورية للموظفين</p>
       </div>
     </header>
 
-    <section class="form" aria-label="نموذج تسجيل إجازة أو دورة">
+    <section class="form">
       <label>
         اسم الموظف
-        <select id="name">
-          <option value="">اختر الموظف</option>
-        </select>
+        <select id="name"><option value="">اختر الموظف</option></select>
       </label>
 
       <label>
@@ -34,27 +339,26 @@
 
       <div class="date">
         <span>من</span>
-        <div id="fromBox">
-          <input id="from" type="date">
-        </div>
+        <div id="fromBox"><input id="from" type="date" lang="en-GB"></div>
+        <small id="fromHint" class="date-hint"></small>
       </div>
 
       <div class="date">
         <span>إلى</span>
-        <div id="toBox">
-          <input id="to" type="date">
-        </div>
+        <div id="toBox"><input id="to" type="date" lang="en-GB"></div>
+        <small id="toHint" class="date-hint"></small>
       </div>
     </section>
 
     <section class="actions">
       <button id="add" type="button" disabled>تسجيل</button>
       <button id="cancel" type="button" hidden>إلغاء التعديل</button>
-      <button id="exportCsv" type="button" class="ghost">تصدير CSV</button>
-      <a id="wa" target="_blank" rel="noopener" hidden>
-        اضغط هنا لإرسال الإشعار إلى ماجد بالواتساب، ثم اضغط إرسال
-      </a>
+      <button id="exportCsv" type="button">تصدير CSV</button>
     </section>
+
+    <a id="wa" target="_blank" rel="noopener" hidden>
+      اضغط هنا لإرسال الإشعار إلى ماجد بالواتساب، ثم اضغط إرسال
+    </a>
 
     <div id="msg" role="status">جارٍ تحميل الجدول…</div>
 
@@ -71,9 +375,7 @@
       <span class="c">د: دورة</span>
     </div>
 
-    <div class="scroll">
-      <table id="grid"></table>
-    </div>
+    <div class="scroll"><table id="grid"></table></div>
 
     <h2>السجلات في هذه الفترة</h2>
     <ul id="list"></ul>
@@ -83,5 +385,26 @@
   </main>
 
   <script src="app.js"></script>
+  <script>
+    const fromEl = document.getElementById("from");
+    const toEl = document.getElementById("to");
+    const fromHint = document.getElementById("fromHint");
+    const toHint = document.getElementById("toHint");
+
+    function fmtDMY(val) {
+      if (!val) return "";
+      const [y, m, d] = val.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function syncHints() {
+      fromHint.textContent = fromEl.value ? `المحدد: ${fmtDMY(fromEl.value)}` : "الصيغة: يوم/شهر/سنة";
+      toHint.textContent = toEl.value ? `المحدد: ${fmtDMY(toEl.value)}` : "الصيغة: يوم/شهر/سنة";
+    }
+
+    fromEl.addEventListener("input", syncHints);
+    toEl.addEventListener("input", syncHints);
+    syncHints();
+  </script>
 </body>
 </html>
