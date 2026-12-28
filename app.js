@@ -4,8 +4,6 @@ const EMPLOYEES = [
   { id: "87162", name: "وليد المحمادي" },
   { id: "100293", name: "مهنا السرواني" },
   { id: "110332", name: "عبدالمحسن شافعي" }
-];
-
 const SUPABASE_URL = "https://zrukjsnvkwedxiatzucs.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpydWtqc252a3dlZHhpYXR6dWNzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0Nzk5MzgsImV4cCI6MjExNDA1NTkzOH0.ci1qr0C7m2h95e9cSAlTnv4X1cSOOORmnuVssK0frzY";
 const MAJID_WA_PHONE = ""; // مثال: 9665XXXXXXXX
