@@ -6,21 +6,23 @@
   <title>جدول الإجازات والدورات — السعودية للطاقة</title>
   <style>
     :root {
-      --bg-dark: #051120;
-      --bg-mid: #0a223f;
-      --card: #0f294a;
-      --card-2: #14355e;
-      --border: rgba(255, 255, 255, 0.14);
-      --gold: #f5b700;
-      --gold-2: #ff9f1c;
-      --cyan: #22d3ee;
-      --text: #f8fafc;
-      --muted: #b3c6dc;
-      --v-bg: rgba(34, 211, 238, 0.18);
-      --v-fg: #67e8f9;
-      --c-bg: rgba(245, 183, 0, 0.22);
-      --c-fg: #fde047;
-      --wa: #137a4b;
+      --bg: #ffffff;
+      --body-bg: #f8fafc;
+      --card-bg: #ffffff;
+      --input-bg: #ffffff;
+      --border: #dbeafe;
+      --border-dark: #cbd5e1;
+      --brand-blue: #0072ce;
+      --brand-navy: #00529b;
+      --brand-cyan: #00a8e8;
+      --brand-green: #00c389;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --v-bg: #e0f2fe;
+      --v-fg: #0284c7;
+      --c-bg: #dcfce7;
+      --c-fg: #15803d;
+      --wa: #10b981;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,187 +32,214 @@
       color: var(--text);
       min-height: 100vh;
       padding: 16px 12px 44px;
-      background:
-        radial-gradient(circle at 85% 6%, rgba(245, 183, 0, 0.18), transparent 36%),
-        radial-gradient(circle at 12% 92%, rgba(34, 211, 238, 0.16), transparent 40%),
-        linear-gradient(160deg, var(--bg-dark) 0%, var(--bg-mid) 55%, #06172b 100%);
+      background: var(--body-bg);
     }
 
     main {
       max-width: 1120px;
       margin: 0 auto;
-      background: rgba(9, 25, 47, 0.92);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      background: var(--bg);
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 4px 20px rgba(0, 82, 155, 0.05);
     }
 
     header {
       display: flex;
       align-items: center;
-      gap: 14px;
+      justify-content: space-between;
+      gap: 12px;
       padding: 14px 16px;
       border-radius: 16px;
-      background: linear-gradient(135deg, #0d2b52, #123866);
-      border: 1px solid rgba(245, 183, 0, 0.35);
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 4px solid var(--brand-cyan);
       margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
     }
 
-    .brand-mark {
-      width: 50px;
-      height: 50px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, var(--gold), var(--gold-2));
-      color: #051120;
-      font-size: 26px;
-      font-weight: 900;
-      flex: 0 0 auto;
-    }
-
-    header img {
-      height: 46px;
-      width: auto;
-      background: #fff;
-      padding: 5px 9px;
-      border-radius: 10px;
-      object-fit: contain;
+    .header-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
     header h1 {
-      font-size: clamp(1.15rem, 4vw, 1.55rem);
+      font-size: clamp(1.15rem, 4vw, 1.45rem);
       font-weight: 800;
+      color: #0f172a;
       line-height: 1.25;
     }
 
     .subtitle {
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: 3px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .logo-img {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-fallback {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .brand-fallback svg {
+      height: 40px;
+      width: auto;
+    }
+
+    .brand-fallback .se-text {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--brand-blue);
+      margin-top: -2px;
     }
 
     .form {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.01);
+    }
+
+    .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
+      gap: 14px;
+      margin-bottom: 14px;
     }
 
     .form label,
-    .form .date {
+    .form .date-field {
       display: flex;
       flex-direction: column;
       gap: 6px;
       font-size: 0.88rem;
-      color: var(--muted);
+      color: #1e293b;
       font-weight: 700;
-      min-width: 0;
-    }
-
-    #fromBox,
-    #toBox {
-      width: 100%;
-      min-width: 0;
-      border-radius: 11px;
     }
 
     select,
     input[type="date"] {
       width: 100%;
-      max-width: 100%;
-      min-width: 0;
       min-height: 44px;
-      background: #061426;
+      background: var(--input-bg);
       color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 11px;
-      padding: 9px 12px;
-      font-size: 0.95rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.92rem;
       outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    select:focus,
+    input[type="date"]:focus {
+      border-color: var(--brand-blue);
+      box-shadow: 0 0 0 3px rgba(0, 114, 206, 0.12);
     }
 
     input[type="date"] {
       direction: ltr;
       text-align: left;
-      color-scheme: dark;
       font-variant-numeric: tabular-nums;
+      color-scheme: light;
     }
 
     .date-hint {
-      font-size: 0.78rem;
-      color: var(--gold);
-      min-height: 18px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      min-height: 16px;
       direction: ltr;
       text-align: right;
+      margin-top: 2px;
     }
 
-    select:focus,
-    input[type="date"]:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(245, 183, 0, 0.16);
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
+    .actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
     button {
       cursor: pointer;
       min-height: 42px;
       padding: 9px 16px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
       font-weight: 700;
       font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s;
     }
 
     button:disabled { opacity: 0.45; cursor: not-allowed; }
 
     #add {
-      background: linear-gradient(135deg, var(--gold), var(--gold-2));
-      color: #051120;
+      background: var(--brand-blue);
+      color: #ffffff;
       border: none;
-      flex: 1 1 140px;
     }
 
     #cancel {
-      background: rgba(239, 68, 68, 0.22);
-      border-color: rgba(239, 68, 68, 0.45);
-      color: #fecaca;
+      background: #fff1f2;
+      border-color: #fecdd3;
+      color: #be123c;
+    }
+
+    #exportCsv {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
     }
 
     #wa {
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       width: 100%;
-      padding: 12px;
-      border-radius: 11px;
+      min-height: 44px;
+      padding: 10px;
+      border-radius: 10px;
       background: var(--wa);
-      color: #fff;
+      color: #ffffff;
       text-align: center;
-      font-weight: 800;
+      font-weight: 700;
+      font-size: 0.88rem;
       text-decoration: none;
-      margin-bottom: 12px;
     }
 
     #msg {
       padding: 10px 14px;
-      border-radius: 12px;
-      background: rgba(34, 211, 238, 0.12);
-      border: 1px solid rgba(34, 211, 238, 0.3);
-      color: #cffafe;
-      font-size: 0.9rem;
-      margin-bottom: 12px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      color: #065f46;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .bar {
@@ -218,46 +247,60 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .bar button {
+      min-height: 36px;
+      padding: 6px 14px;
+      font-size: 0.85rem;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
     }
 
     .bar button.on {
-      background: rgba(245, 183, 0, 0.2);
-      color: var(--gold);
-      border-color: var(--gold);
+      background: var(--brand-blue);
+      color: #ffffff;
+      border-color: var(--brand-blue);
     }
 
     #range {
       margin-right: auto;
-      color: var(--gold);
+      color: #0f172a;
+      font-weight: 700;
       font-size: 0.92rem;
       direction: ltr;
+    }
+
+    .key {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
     }
 
     .key span {
       padding: 5px 12px;
       border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 800;
+      font-size: 0.82rem;
+      font-weight: 700;
     }
 
     .key .v, td.v {
       background: var(--v-bg);
       color: var(--v-fg);
-      border: 1px solid rgba(34, 211, 238, 0.35);
     }
 
     .key .c, td.c {
       background: var(--c-bg);
       color: var(--c-fg);
-      border: 1px solid rgba(245, 183, 0, 0.38);
     }
 
     .scroll {
       overflow-x: auto;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: #061426;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
       margin-bottom: 18px;
     }
 
@@ -269,108 +312,131 @@
 
     #grid th, #grid td {
       padding: 10px 8px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      border-left: 1px solid rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid #e2e8f0;
+      border-left: 1px solid #f1f5f9;
       text-align: center;
       font-size: 0.85rem;
     }
 
     #grid th {
-      background: #102e54;
-      color: #fff;
-      font-weight: 800;
+      background: #f8fafc;
+      color: #334155;
+      font-weight: 700;
     }
 
     #grid th:first-child, #grid td:first-child {
       text-align: right;
-      background: #0d2544;
+      background: #ffffff;
+      color: #0f172a;
       font-weight: 700;
       min-width: 145px;
     }
 
     #grid tfoot td {
-      background: #102e54;
-      color: var(--gold);
-      font-weight: 800;
+      background: #f8fafc;
+      color: #0f172a;
+      font-weight: 700;
     }
 
     h2 {
-      font-size: 1rem;
-      color: var(--gold);
+      font-size: 0.95rem;
+      color: #0f172a;
       margin: 14px 0 8px;
     }
 
     ul { list-style: none; display: grid; gap: 8px; }
 
     li {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 11px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
       padding: 10px 12px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     .item-actions { display: flex; gap: 6px; }
-    .btn-sm { min-height: 34px; padding: 5px 10px; font-size: 0.8rem; }
-    .btn-del { background: rgba(239, 68, 68, 0.2); color: #fecaca; border-color: rgba(239, 68, 68, 0.45); }
-    #log { max-height: 280px; overflow: auto; }
-    #log li { color: var(--muted); font-size: 0.82rem; }
+    .btn-sm { min-height: 32px; padding: 4px 10px; font-size: 0.78rem; }
+    .btn-del { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+    #log { max-height: 200px; overflow: auto; }
+    #log li { color: var(--text-muted); font-size: 0.80rem; }
   </style>
 </head>
 <body>
   <main>
     <header>
-      <img alt="شعار السعودية للطاقة" src="logo.png" onerror="this.style.display='none';document.getElementById('mark').style.display='grid'">
-      <div id="mark" class="brand-mark" style="display:none">⚡</div>
-      <div>
+      <div class="header-info">
         <h1>جدول الإجازات والدورات</h1>
         <p class="subtitle">السعودية للطاقة — بوابة المتابعة الفورية للموظفين</p>
+      </div>
+      <div class="logo-container">
+        <img class="logo-img" alt="شعار السعودية للطاقة" src="logo.png" onerror="this.style.display='none';document.getElementById('brand-svg').style.display='flex'">
+        <div id="brand-svg" class="brand-fallback" style="display:none">
+          <svg viewBox="0 0 300 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#00529b" />
+                <stop offset="45%" stop-color="#0072ce" />
+                <stop offset="75%" stop-color="#00a8e8" />
+                <stop offset="100%" stop-color="#00c389" />
+              </linearGradient>
+            </defs>
+            <path d="M 20,40 C 40,25 60,65 80,70 C 100,75 120,45 150,20 C 170,5 190,40 210,40 L 210,50 C 190,50 170,15 150,30 C 120,55 100,85 80,80 C 60,75 40,35 20,50 Z" fill="url(#waveGrad)"/>
+            <text x="180" y="85" font-family="'Tajawal', sans-serif" font-size="34" font-weight="900" fill="#0072ce">se</text>
+            <text x="50" y="112" font-family="'Tajawal', sans-serif" font-size="14" font-weight="800" fill="#00529b">السعودية للطاقة</text>
+          </svg>
+        </div>
       </div>
     </header>
 
     <section class="form">
-      <label>
-        اسم الموظف
-        <select id="name"><option value="">اختر الموظف</option></select>
-      </label>
+      <div class="form-grid">
+        <label>
+          اسم الموظف
+          <select id="name"><option value="">اختر الموظف</option></select>
+        </label>
 
-      <label>
-        النوع
-        <select id="type">
-          <option value="v">إجازة</option>
-          <option value="c">دورة</option>
-        </select>
-      </label>
+        <label>
+          النوع
+          <select id="type">
+            <option value="v">إجازة</option>
+            <option value="c">دورة</option>
+          </select>
+        </label>
 
-      <div class="date">
-        <span>من</span>
-        <div id="fromBox"><input id="from" type="date"></div>
-        <small id="fromHint" class="date-hint"></small>
+        <div class="date-field">
+          <span>من</span>
+          <div id="fromBox"><input id="from" type="date"></div>
+          <small id="fromHint" class="date-hint"></small>
+        </div>
+
+        <div class="date-field">
+          <span>إلى</span>
+          <div id="toBox"><input id="to" type="date"></div>
+          <small id="toHint" class="date-hint"></small>
+        </div>
       </div>
 
-      <div class="date">
-        <span>إلى</span>
-        <div id="toBox"><input id="to" type="date"></div>
-        <small id="toHint" class="date-hint"></small>
+      <div class="actions-row">
+        <button id="add" type="button" disabled>تسجيل</button>
+        <button id="cancel" type="button" hidden>إلغاء التعديل</button>
+        <button id="exportCsv" type="button">تصدير CSV</button>
       </div>
+
+      <a id="wa" target="_blank" rel="noopener" hidden>
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.96 9.96 0 0 0 1.333 4.982L2 22l5.202-1.362a9.927 9.927 0 0 0 4.807 1.233h.003c5.505 0 9.99-4.478 9.99-9.984C22.004 6.478 17.519 2 12.012 2zm5.733 14.156c-.247.697-1.42 1.282-1.95 1.365-.482.076-1.11.137-1.785-.077a11.137 11.137 0 0 1-4.004-2.148 11.751 11.751 0 0 1-2.733-3.003c-.475-.72-.756-1.558-.756-2.42 0-1.228.643-1.854.872-2.1.23-.245.506-.307.674-.307.168 0 .337.001.483.008.156.007.368-.059.576.444.215.523.734 1.789.797 1.921.063.132.105.285.018.46-.087.175-.13.284-.261.436-.13.153-.274.341-.392.458-.132.13-.27.272-.116.538.154.266.684 1.127 1.464 1.821.996.885 1.826 1.157 2.083 1.29.256.131.407.109.559-.066.152-.175.654-.764.829-1.026.175-.262.349-.219.589-.131.24.088 1.523.717 1.784.848.261.131.436.197.499.306.063.11.063.635-.184 1.332z"/></svg>
+        اضغط هنا لإرسال الإشعار إلى ماجد بالواتساب، ثم اضغط إرسال
+      </a>
     </section>
 
-    <section class="actions">
-      <button id="add" type="button" disabled>تسجيل</button>
-      <button id="cancel" type="button" hidden>إلغاء التعديل</button>
-      <button id="exportCsv" type="button">تصدير CSV</button>
-    </section>
-
-    <a id="wa" target="_blank" rel="noopener" hidden>
-      اضغط هنا لإرسال الإشعار إلى ماجد بالواتساب، ثم اضغط إرسال
-    </a>
-
-    <div id="msg" role="status">جارٍ تحميل الجدول…</div>
+    <div id="msg" role="status">
+      <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+      جارٍ تحميل الجدول…
+    </div>
 
     <div class="bar">
       <button id="wk" type="button" class="on">أسبوعي</button>
